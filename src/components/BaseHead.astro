@@ -3,19 +3,31 @@
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
+import { Font } from 'astro:assets';
 import FallbackImage from '../assets/blog-placeholder-1.jpg';
 import { SITE_TITLE } from '../consts';
-import { Font } from 'astro:assets';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from '../i18n/ui';
+import { getLocalizedPath, normalizeLocale } from '../i18n/utils';
 
 interface Props {
 	title: string;
 	description: string;
 	image?: ImageMetadata;
+	locale?: Locale;
 }
 
+const { title, description, image = FallbackImage, locale } = Astro.props;
+const currentLocale = locale ?? normalizeLocale(Astro.currentLocale);
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage } = Astro.props;
+const alternateLinks = LOCALES.map((targetLocale) => ({
+	hreflang: targetLocale,
+	href: new URL(getLocalizedPath(Astro.url.pathname, targetLocale), Astro.site),
+}));
+const defaultAlternate = new URL(
+	getLocalizedPath(Astro.url.pathname, DEFAULT_LOCALE),
+	Astro.site,
+);
 ---
 
 <!-- Global Metadata -->
@@ -35,8 +47,10 @@ const { title, description, image = FallbackImage } = Astro.props;
 
 <Font cssVariable="--font-atkinson" preload />
 
-<!-- Canonical URL -->
+<!-- Canonical & Alternate Language URLs -->
 <link rel="canonical" href={canonicalURL} />
+{alternateLinks.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+<link rel="alternate" hreflang="x-default" href={defaultAlternate} />
 
 <!-- Primary Meta Tags -->
 <title>{title}</title>
@@ -44,6 +58,7 @@ const { title, description, image = FallbackImage } = Astro.props;
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website" />
+<meta property="og:locale" content={currentLocale === 'es' ? 'es_ES' : 'en_US'} />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

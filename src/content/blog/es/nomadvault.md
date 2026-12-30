@@ -2,7 +2,8 @@
 title: 'Case Study: Arquitectura de NomadVault'
 description: 'Cómo diseñamos NomadVault sobre React + Vite en Cloudflare Workers, Turso (LibSQL) y Google OAuth para operar en el edge con baja latencia y mínima fricción operativa.'
 pubDate: 'Dec 29 2026'
-heroImage: '../../assets/blog-placeholder-1.jpg'
+heroImage: '../../../assets/blog-placeholder-1.jpg'
+lang: 'es'
 ---
 
 **NomadVault** nació con una premisa clara: ofrecer una bóveda web rápida, segura y accesible desde cualquier lugar del mundo sin cargar con el peso operativo ni el costo fijo de mantener servidores tradicionales.

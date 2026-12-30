@@ -1,0 +1,180 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../i18n/ui';
+import { getBlogPostPath, getBlogPostsForLocale, useTranslations } from '../i18n/utils';
+import BaseHead from './BaseHead.astro';
+import Footer from './Footer.astro';
+import FormattedDate from './FormattedDate.astro';
+import Header from './Header.astro';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const posts = await getBlogPostsForLocale(locale);
+---
+
+<!doctype html>
+<html lang={locale}>
+	<head>
+		<BaseHead title={t.blog.pageTitle} description={t.siteDescription} locale={locale} />
+		<style>
+			.blog-header {
+				margin-bottom: 2.5rem;
+				padding-bottom: 1.75rem;
+				border-bottom: 1px solid var(--border);
+			}
+			.blog-eyebrow {
+				font-family: var(--font-mono);
+				font-size: 0.78rem;
+				font-weight: 600;
+				letter-spacing: 0.08em;
+				color: var(--accent);
+				margin: 0 0 0.75rem 0;
+			}
+			.blog-intro {
+				margin: 0.5rem 0 0 0;
+				color: var(--text-muted);
+				max-width: 60ch;
+			}
+			.posts-grid {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 1.5rem;
+				list-style-type: none;
+				margin: 0;
+				padding: 0;
+			}
+			.post-card {
+				display: flex;
+			}
+			.post-card:first-child {
+				grid-column: 1 / -1;
+			}
+			.post-card a {
+				display: flex;
+				flex-direction: column;
+				width: 100%;
+				text-decoration: none;
+				background-color: var(--bg-elevated);
+				border: 1px solid var(--border);
+				border-radius: var(--radius-lg);
+				overflow: hidden;
+				box-shadow: var(--shadow-card);
+				transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+			}
+			.post-card a:hover {
+				background-color: var(--bg-surface);
+				border-color: var(--border-strong);
+				transform: translateY(-2px);
+			}
+			.post-card img {
+				width: 100%;
+				aspect-ratio: 2 / 1;
+				object-fit: cover;
+				border-radius: 0;
+				border-bottom: 1px solid var(--border);
+			}
+			.post-body {
+				padding: 1.35rem 1.5rem 1.5rem;
+			}
+			.post-card:first-child .title {
+				font-size: clamp(1.45rem, 1.2rem + 1vw, 2rem);
+			}
+			.title {
+				display: flex;
+				flex-wrap: wrap;
+				align-items: center;
+				gap: 0.5rem;
+				margin: 0 0 0.5rem 0;
+				font-size: 1.25rem;
+				color: var(--text-strong);
+				line-height: 1.25;
+				transition: color 0.16s ease;
+			}
+			.lang-tag {
+				font-family: var(--font-mono);
+				font-size: 0.7rem;
+				font-weight: 700;
+				letter-spacing: 0.05em;
+				color: var(--text-muted);
+				background-color: rgba(229, 231, 235, 0.06);
+				border: 1px solid var(--border);
+				border-radius: 4px;
+				padding: 0.12rem 0.42rem;
+			}
+			.description {
+				margin: 0 0 0.85rem 0;
+				font-size: 0.95rem;
+				color: var(--text-muted);
+			}
+			.date {
+				margin: 0;
+				font-family: var(--font-mono);
+				font-size: 0.82rem;
+				color: var(--text-muted);
+			}
+			.post-card a:hover .title {
+				color: var(--accent-hover);
+			}
+			@media (max-width: 720px) {
+				.posts-grid {
+					grid-template-columns: 1fr;
+				}
+				.post-body {
+					padding: 1.15rem 1.25rem 1.25rem;
+				}
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.post-card a:hover {
+					transform: none;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<Header locale={locale} />
+		<main id="main-content">
+			<div class="blog-header">
+				<p class="blog-eyebrow">{t.blog.indexEyebrow}</p>
+				<h1 tabindex="-1">{t.blog.indexHeading}</h1>
+				<p class="blog-intro">{t.blog.indexIntro}</p>
+			</div>
+			<section>
+				<ul class="posts-grid" role="list">
+					{
+						posts.map((post) => (
+							<li class="post-card">
+								<a href={getBlogPostPath(locale, post.slug)}>
+									{post.entry.data.heroImage && (
+										<Image width={720} height={360} src={post.entry.data.heroImage} alt="" />
+									)}
+									<div
+										class="post-body"
+										lang={post.isFallback ? post.contentLocale : undefined}
+									>
+										<h2 class="title">
+											<span>{post.entry.data.title}</span>
+											{post.isFallback && (
+												<span class="lang-tag" lang={locale}>
+													{t.blog.fallbackBadge}
+												</span>
+											)}
+										</h2>
+										<p class="description">{post.entry.data.description}</p>
+										<p class="date" lang={locale}>
+											<FormattedDate date={post.entry.data.pubDate} locale={locale} />
+										</p>
+									</div>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+		</main>
+		<Footer locale={locale} />
+	</body>
+</html>

@@ -6,16 +6,39 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { SITE_TITLE } from '../consts';
+import type { Locale } from '../i18n/ui';
+import { getBlogIndexPath, normalizeLocale, useTranslations } from '../i18n/utils';
 
-type Props = CollectionEntry<'blog'>['data'];
+type Props = CollectionEntry<'blog'>['data'] & {
+	locale?: Locale;
+	contentLocale?: Locale;
+	isFallback?: boolean;
+};
 
-const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
+const {
+	title,
+	description,
+	pubDate,
+	updatedDate,
+	heroImage,
+	locale,
+	contentLocale,
+	isFallback = false,
+} = Astro.props;
+
+const currentLocale = locale ?? normalizeLocale(Astro.currentLocale);
+const articleLocale = contentLocale ?? currentLocale;
+const t = useTranslations(currentLocale);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={currentLocale}>
 	<head>
-		<BaseHead title={`${title} | ${SITE_TITLE}`} description={description} />
+		<BaseHead
+			title={`${title} | ${SITE_TITLE}`}
+			description={description}
+			locale={currentLocale}
+		/>
 		<style>
 			.back-link {
 				display: inline-flex;
@@ -29,6 +52,16 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 			}
 			.back-link:hover {
 				color: var(--accent);
+			}
+			.fallback-notice {
+				margin: 0 0 1.5rem 0;
+				padding: 0.75rem 1rem;
+				font-size: 0.9rem;
+				color: var(--text);
+				background-color: var(--bg-surface);
+				border: 1px solid var(--border);
+				border-inline-start: 3px solid var(--accent);
+				border-radius: var(--radius-sm);
 			}
 			.hero-image {
 				max-width: 880px;
@@ -70,14 +103,15 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 	</head>
 
 	<body>
-		<Header />
+		<Header locale={currentLocale} />
 		<main id="main-content">
 			<article>
 				<div class="prose">
-					<a href="/blog" class="back-link">
+					<a href={getBlogIndexPath(currentLocale)} class="back-link">
 						<span aria-hidden="true">&larr;</span>
-						<span>Volver al Blog</span>
+						<span>{t.blog.backToBlog}</span>
 					</a>
+					{isFallback && <p class="fallback-notice">{t.blog.fallbackNotice}</p>}
 				</div>
 				{
 					heroImage && (
@@ -86,14 +120,15 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 						</div>
 					)
 				}
-				<div class="prose">
+				<div class="prose" lang={articleLocale !== currentLocale ? articleLocale : undefined}>
 					<div class="title">
-						<div class="date">
-							<FormattedDate date={pubDate} />
+						<div class="date" lang={currentLocale}>
+							<FormattedDate date={pubDate} locale={currentLocale} />
 							{
 								updatedDate && (
 									<div class="last-updated-on">
-										Actualizado el <FormattedDate date={updatedDate} />
+										{t.blog.lastUpdated}{' '}
+										<FormattedDate date={updatedDate} locale={currentLocale} />
 									</div>
 								)
 							}
@@ -104,6 +139,6 @@ const { title, description, pubDate, updatedDate, heroImage } = Astro.props;
 				</div>
 			</article>
 		</main>
-		<Footer />
+		<Footer locale={currentLocale} />
 	</body>
 </html>
