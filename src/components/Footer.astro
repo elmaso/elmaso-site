@@ -1,15 +1,29 @@
 ---
+import type { Locale } from '../i18n/ui';
+import {
+	getBlogIndexPath,
+	getProjectsAnchor,
+	normalizeLocale,
+	useTranslations,
+} from '../i18n/utils';
+
+interface Props {
+	locale?: Locale;
+}
+
+const currentLocale = Astro.props.locale ?? normalizeLocale(Astro.currentLocale);
+const t = useTranslations(currentLocale);
 const today = new Date();
 ---
 
 <footer class="site-footer">
 	<div class="footer-inner">
 		<p class="copyright">
-			&copy; {today.getFullYear()} Mario Soberanis &middot; Senior Data &amp; AI Engineer
+			&copy; {today.getFullYear()} Mario Soberanis &middot; {t.footer.role}
 		</p>
-		<nav aria-label="Secundaria" class="footer-links">
-			<a href="/#proyectos">Proyectos</a>
-			<a href="/blog">Blog</a>
+		<nav aria-label={t.nav.ariaSecondary} class="footer-links">
+			<a href={getProjectsAnchor(currentLocale)}>{t.nav.projects}</a>
+			<a href={getBlogIndexPath(currentLocale)}>{t.nav.blog}</a>
 			<a href="https://github.com/elmaso" target="_blank" rel="noopener noreferrer">GitHub</a>
 			<a href="/rss.xml">RSS</a>
 		</nav>

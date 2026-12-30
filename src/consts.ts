@@ -3,4 +3,4 @@
 
 export const SITE_TITLE = 'elmaso';
 export const SITE_DESCRIPTION =
-	'Portafolio y blog técnico de Mario Soberanis — Senior Data & AI Engineer especializado en plataformas de datos, sistemas de IA y arquitecturas edge-first.';
+	'Portfolio and technical blog of Mario Soberanis — Senior Data & AI Engineer focused on data platforms, applied AI systems, and edge-first architectures.';
