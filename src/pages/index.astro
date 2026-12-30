@@ -1,59 +1,634 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const recentPosts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+
+const secondaryProjects = [
+	{
+		category: 'DATA & AI KNOWLEDGE',
+		title: 'Data & AI Engineering Handbooks',
+		description:
+			'Colección curada de referencias, patrones de diseño y recursos prácticos sobre ingeniería de datos moderna y sistemas de inteligencia artificial.',
+		stack: ['Data Architecture', 'Pipelines', 'Applied AI'],
+		href: 'https://github.com/elmaso/data-engineer-handbook',
+		ctaLabel: 'Ver repositorio',
+		ariaLabel: 'Ver repositorio de Data & AI Engineering Handbooks en GitHub',
+	},
+	{
+		category: 'DISTRIBUTED DATA',
+		title: 'Data Lakes & Spark Pipelines',
+		description:
+			'Implementación de procesamiento distribuido y pipelines analíticos con Apache Spark para transformar grandes volúmenes de datos en estructuras listas para consulta.',
+		stack: ['Apache Spark', 'Python', 'Data Lakes'],
+		href: 'https://github.com/elmaso/nd027-c3-data-lakes-with-spark',
+		ctaLabel: 'Ver repositorio',
+		ariaLabel: 'Ver repositorio de Data Lakes & Spark Pipelines en GitHub',
+	},
+	{
+		category: 'ANALYTICS & INSIGHTS',
+		title: 'Gaming Statistics Analytics',
+		description:
+			'Aplicación enfocada en estructurar y analizar datos de comunidades de gaming para revelar tendencias, métricas y patrones de comportamiento.',
+		stack: ['Analytics', 'Data Modeling', 'Python'],
+		href: 'https://github.com/elmaso/gamining_statistics',
+		ctaLabel: 'Ver repositorio',
+		ariaLabel: 'Ver repositorio de Gaming Statistics Analytics en GitHub',
+	},
+];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead
+			title={`${SITE_TITLE} — Senior Data & AI Engineer`}
+			description={SITE_DESCRIPTION}
+		/>
 	</head>
 	<body>
 		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+		<main id="main-content">
+			<section class="hero">
+				<p class="eyebrow">MARIO SOBERANIS &middot; SENIOR DATA &amp; AI ENGINEER</p>
+				<h1 id="hero-heading" tabindex="-1">
+					Ingeniería de datos y sistemas de IA diseñados para producción.
+				</h1>
+				<p class="hero-lead">
+					Diseño arquitecturas de datos resilientes, pipelines distribuidos y aplicaciones
+					edge-first con foco en simplicidad operativa, baja latencia y resultados medibles.
+				</p>
+
+				<div class="hero-actions">
+					<a id="cta-proyectos" href="#proyectos" class="btn btn-primary">
+						<span>Ver Proyectos</span>
+						<svg
+							aria-hidden="true"
+							width="18"
+							height="18"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2.2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+						>
+							<path d="M5 12h14"></path>
+							<path d="m12 5 7 7-7 7"></path>
+						</svg>
+					</a>
+					<a id="cta-blog" href="/blog" class="btn btn-secondary">
+						<span>Leer el Blog</span>
+					</a>
+				</div>
+
+				<dl class="focus-strip">
+					<div class="focus-item">
+						<dt><span class="focus-index">01</span> Data Platforms</dt>
+						<dd>Pipelines batch y streaming, modelado analítico y procesamiento distribuido.</dd>
+					</div>
+					<div class="focus-item">
+						<dt><span class="focus-index">02</span> Applied AI</dt>
+						<dd>Integración de LLMs, flujos de evaluación y sistemas inteligentes confiables.</dd>
+					</div>
+					<div class="focus-item">
+						<dt><span class="focus-index">03</span> Edge &amp; Cloud</dt>
+						<dd>Servicios sin fricción sobre Cloudflare Workers, LibSQL, Python y TypeScript.</dd>
+					</div>
+				</dl>
+			</section>
+
+			<section id="proyectos" class="section projects-section">
+				<div class="section-header">
+					<div>
+						<p class="section-eyebrow">TRABAJO SELECCIONADO</p>
+						<h2 id="projects-heading">Proyectos</h2>
+					</div>
+					<a
+						href="https://github.com/elmaso"
+						target="_blank"
+						rel="noopener noreferrer"
+						class="section-link"
+					>
+						Ver todo en GitHub
+						<span aria-hidden="true">&rarr;</span>
+					</a>
+				</div>
+
+				<article class="featured-card">
+					<div class="featured-content">
+						<p class="card-meta">CASE STUDY &middot; EDGE ARCHITECTURE</p>
+						<h3 class="featured-title">
+							<a href="/blog/nomadvault/">NomadVault</a>
+						</h3>
+						<p class="featured-description">
+							Bóveda web edge-first construida con React + Vite y API en el mismo origen sobre
+							Cloudflare Workers, persistencia SQLite distribuida en Turso (LibSQL) y
+							autenticación endurecida con Google OAuth 2.0 (Authorization Code + PKCE).
+						</p>
+						<ul class="stack-list" aria-label="Tecnologías de NomadVault">
+							<li>React + Vite</li>
+							<li>Cloudflare Workers</li>
+							<li>Turso (LibSQL)</li>
+							<li>Google OAuth 2.0</li>
+						</ul>
+					</div>
+					<div class="featured-aside">
+						<dl class="architecture-specs">
+							<div>
+								<dt>Runtime</dt>
+								<dd>V8 Isolates (Edge)</dd>
+							</div>
+							<div>
+								<dt>Datos</dt>
+								<dd>LibSQL sobre HTTP</dd>
+							</div>
+							<div>
+								<dt>Seguridad</dt>
+								<dd>OAuth PKCE + HttpOnly</dd>
+							</div>
+						</dl>
+						<a
+							href="/blog/nomadvault/"
+							class="card-link featured-cta"
+							aria-label="Leer caso de estudio de NomadVault"
+						>
+							<span>Leer caso de estudio</span>
+							<span aria-hidden="true">&rarr;</span>
+						</a>
+					</div>
+				</article>
+
+				<div class="projects-grid">
+					{
+						secondaryProjects.map((project) => (
+							<article class="project-card">
+								<p class="card-meta">{project.category}</p>
+								<h3 class="card-title">
+									<a href={project.href} target="_blank" rel="noopener noreferrer">
+										{project.title}
+									</a>
+								</h3>
+								<p class="card-description">{project.description}</p>
+								<ul class="stack-list" aria-label={`Tecnologías de ${project.title}`}>
+									{project.stack.map((tech) => (
+										<li>{tech}</li>
+									))}
+								</ul>
+								<a
+									href={project.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="card-link"
+									aria-label={project.ariaLabel}
+								>
+									<span>{project.ctaLabel}</span>
+									<span aria-hidden="true">&rarr;</span>
+								</a>
+							</article>
+						))
+					}
+				</div>
+			</section>
+
+			<section class="section blog-section">
+				<div class="section-header">
+					<div>
+						<p class="section-eyebrow">NOTAS TÉCNICAS Y ARQUITECTURA</p>
+						<h2 id="blog-heading">Artículos recientes del Blog</h2>
+					</div>
+					<a href="/blog" class="section-link">
+						Ir al Blog
+						<span aria-hidden="true">&rarr;</span>
+					</a>
+				</div>
+
+				<ul class="post-list" role="list">
+					{
+						recentPosts.map((post) => (
+							<li class="post-item">
+								<a href={`/blog/${post.id}/`} class="post-link">
+									<div class="post-main">
+										<h3 class="post-title">{post.data.title}</h3>
+										<p class="post-description">{post.data.description}</p>
+									</div>
+									<p class="post-date">
+										<FormattedDate date={post.data.pubDate} />
+									</p>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
 		</main>
 		<Footer />
 	</body>
 </html>
+
+<style>
+	.hero {
+		padding: 3.5rem 0 4.5rem;
+	}
+
+	.eyebrow,
+	.section-eyebrow,
+	.card-meta {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		color: var(--accent);
+		margin: 0 0 1rem 0;
+	}
+
+	.hero h1 {
+		max-width: 19ch;
+		font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+		line-height: 1.08;
+		letter-spacing: -0.03em;
+		margin-bottom: 1.35rem;
+	}
+
+	.hero-lead {
+		max-width: 58ch;
+		font-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.225rem);
+		line-height: 1.65;
+		color: var(--text-muted);
+		margin-bottom: 2.25rem;
+	}
+
+	.hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.875rem;
+		margin-bottom: 4rem;
+	}
+
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.55rem;
+		min-block-size: 3rem;
+		padding: 0.75rem 1.4rem;
+		border-radius: var(--radius-md);
+		font-size: 0.975rem;
+		font-weight: 700;
+		text-decoration: none;
+		border: 1px solid transparent;
+	}
+
+	.btn-primary {
+		background-color: var(--accent);
+		color: var(--accent-ink);
+		box-shadow: 0 8px 24px -10px rgba(16, 185, 129, 0.55);
+	}
+
+	.btn-primary:hover {
+		background-color: var(--accent-hover);
+		color: var(--accent-ink);
+		transform: translateY(-1px);
+	}
+
+	.btn-secondary {
+		background-color: var(--bg-surface);
+		color: var(--text-strong);
+		border-color: var(--border-strong);
+	}
+
+	.btn-secondary:hover {
+		background-color: var(--bg-surface-hover);
+		color: var(--text-strong);
+		border-color: rgba(229, 231, 235, 0.32);
+		transform: translateY(-1px);
+	}
+
+	.focus-strip {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.5rem 2rem;
+		margin: 0;
+		padding-top: 2rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.focus-item dt {
+		font-size: 0.95rem;
+		font-weight: 700;
+		color: var(--text-strong);
+		margin-bottom: 0.4rem;
+		display: flex;
+		align-items: baseline;
+		gap: 0.5rem;
+	}
+
+	.focus-index {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		color: var(--accent);
+	}
+
+	.focus-item dd {
+		margin: 0;
+		font-size: 0.925rem;
+		line-height: 1.55;
+		color: var(--text-muted);
+	}
+
+	.section {
+		padding-top: 3.5rem;
+		scroll-margin-top: 5rem;
+	}
+
+	.section-header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-bottom: 1.75rem;
+	}
+
+	.section-header h2 {
+		margin: 0;
+	}
+
+	.section-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-size: 0.95rem;
+		font-weight: 600;
+		color: var(--accent);
+		text-decoration: none;
+		padding: 0.25rem 0;
+	}
+
+	.section-link:hover {
+		color: var(--accent-hover);
+	}
+
+	.featured-card {
+		display: grid;
+		grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr);
+		gap: 2rem;
+		padding: 2rem;
+		margin-bottom: 1.25rem;
+		background: linear-gradient(180deg, var(--bg-surface) 0%, var(--bg-elevated) 100%);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-card);
+	}
+
+	.featured-title {
+		font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+		margin-bottom: 0.75rem;
+	}
+
+	.featured-title a,
+	.card-title a {
+		color: var(--text-strong);
+		text-decoration: none;
+	}
+
+	.featured-title a:hover,
+	.card-title a:hover {
+		color: var(--accent-hover);
+	}
+
+	.featured-description {
+		color: var(--text);
+		margin-bottom: 1.5rem;
+		max-width: 58ch;
+	}
+
+	.featured-aside {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding-inline-start: 1.75rem;
+		border-inline-start: 1px solid var(--border);
+	}
+
+	.architecture-specs {
+		display: grid;
+		gap: 1rem;
+		margin: 0;
+	}
+
+	.architecture-specs dt {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+		margin-bottom: 0.15rem;
+	}
+
+	.architecture-specs dd {
+		margin: 0;
+		font-size: 0.95rem;
+		font-weight: 600;
+		color: var(--text-strong);
+	}
+
+	.projects-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.project-card {
+		display: flex;
+		flex-direction: column;
+		padding: 1.5rem;
+		background-color: var(--bg-elevated);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		box-shadow: var(--shadow-card);
+		transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+	}
+
+	.project-card:hover {
+		background-color: var(--bg-surface);
+		border-color: var(--border-strong);
+		transform: translateY(-2px);
+	}
+
+	.card-title {
+		font-size: 1.2rem;
+		margin-bottom: 0.65rem;
+	}
+
+	.card-description {
+		flex: 1;
+		font-size: 0.95rem;
+		line-height: 1.6;
+		color: var(--text-muted);
+		margin-bottom: 1.25rem;
+	}
+
+	.stack-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+		list-style: none;
+		padding: 0;
+		margin: 0 0 1.25rem 0;
+	}
+
+	.featured-card .stack-list {
+		margin-bottom: 0;
+	}
+
+	.stack-list li {
+		font-family: var(--font-mono);
+		font-size: 0.78rem;
+		color: var(--text);
+		background-color: rgba(229, 231, 235, 0.05);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-sm);
+		padding: 0.2rem 0.55rem;
+	}
+
+	.card-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 0.925rem;
+		font-weight: 700;
+		color: var(--accent);
+		text-decoration: none;
+		margin-top: auto;
+	}
+
+	.card-link:hover {
+		color: var(--accent-hover);
+	}
+
+	.post-list {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		border-top: 1px solid var(--border);
+	}
+
+	.post-item {
+		border-bottom: 1px solid var(--border);
+	}
+
+	.post-link {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding: 1.35rem 0.5rem;
+		text-decoration: none;
+		border-radius: var(--radius-sm);
+		transition: background-color 0.16s ease;
+	}
+
+	.post-link:hover {
+		background-color: rgba(229, 231, 235, 0.03);
+	}
+
+	.post-main {
+		min-width: 0;
+	}
+
+	.post-title {
+		font-size: 1.15rem;
+		margin: 0 0 0.35rem 0;
+		color: var(--text-strong);
+		transition: color 0.16s ease;
+	}
+
+	.post-link:hover .post-title {
+		color: var(--accent-hover);
+	}
+
+	.post-description {
+		margin: 0;
+		font-size: 0.95rem;
+		color: var(--text-muted);
+		max-width: 62ch;
+	}
+
+	.post-date {
+		flex-shrink: 0;
+		margin: 0;
+		font-family: var(--font-mono);
+		font-size: 0.85rem;
+		color: var(--text-muted);
+	}
+
+	@media (max-width: 900px) {
+		.featured-card {
+			grid-template-columns: 1fr;
+			gap: 1.5rem;
+		}
+		.featured-aside {
+			padding-inline-start: 0;
+			padding-top: 1.5rem;
+			border-inline-start: none;
+			border-top: 1px solid var(--border);
+		}
+		.architecture-specs {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+		.projects-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 720px) {
+		.hero {
+			padding: 2rem 0 3rem;
+		}
+		.hero-actions {
+			margin-bottom: 2.75rem;
+		}
+		.focus-strip {
+			grid-template-columns: 1fr;
+			gap: 1.25rem;
+		}
+		.featured-card {
+			padding: 1.4rem;
+		}
+		.architecture-specs {
+			grid-template-columns: 1fr;
+		}
+		.post-link {
+			flex-direction: column;
+			gap: 0.5rem;
+			padding: 1.15rem 0.25rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.btn-primary:hover,
+		.btn-secondary:hover,
+		.project-card:hover {
+			transform: none;
+		}
+	}
+
+	@media (forced-colors: active) {
+		.btn-primary,
+		.btn-secondary,
+		.featured-card,
+		.project-card,
+		.stack-list li {
+			border: 1px solid CanvasText;
+		}
+	}
+</style>
